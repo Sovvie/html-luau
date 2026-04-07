@@ -8,7 +8,9 @@
   },
   "scripts": {
     "smoke": "node ./bin/html-luau.js --help",
-    "release:prep": "node ./scripts/prepare-release.js"
+    "release:prep": "node ./scripts/prepare-release.js",
+    "release:zip": "node ./scripts/zip-release-artifacts.js",
+    "release:publish": "node ./scripts/publish-release.js"
   },
   "engines": {
     "node": ">=20.19.0"

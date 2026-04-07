@@ -27,17 +27,16 @@ jobs:
       - name: Prepare release payloads
         run: npm run release:prep
 
-      - name: Build zip assets
-        run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          mkdir -p dist/artifacts
-          for TARGET_DIR in dist/release/*; do
-            TARGET="$(basename "$TARGET_DIR")"
-            ASSET_NAME="html-luau-${VERSION}-${TARGET}.zip"
-            (cd "$TARGET_DIR" && zip -r "../../artifacts/${ASSET_NAME}" .)
-          done
+      - name: Zip dist/release → dist/artifacts
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: npm run release:zip
 
-      - name: Publish GitHub release assets
+      - name: Publish GitHub Release (attach zips)
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
+          name: html-luau ${{ github.ref_name }}
+          generate_release_notes: true
           files: dist/artifacts/*.zip
+          fail_on_unmatched_files: true
